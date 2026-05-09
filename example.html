@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<!-- 1. 文档声明：HTML5 标准文档头 -->
+<html lang="zh-CN">
+<!-- 根标签、语言属性 -->
+
+<!-- 头部区域：元信息、配置、引入资源 -->
+<head>
+    <!-- 编码格式 -->
+    <meta charset="UTF-8">
+    <!-- 视口适配移动端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页关键词、描述 -->
+    <meta name="keywords" content="HTML全语法,HTML所有标签">
+    <meta name="description" content="这是包含HTML全部语法的完整示例">
+    <!-- 网页标题 -->
+    <title>HTML 全语法完整示例</title>
+    <!-- 内嵌CSS样式 -->
+    <style>
+        body {font-size:15px; line-height:1.8; margin:20px;}
+        table,td,th {border:1px solid #333; border-collapse:collapse; padding:5px 10px;}
+        mark {background:#ff0;}
+    </style>
+    <!-- 外部资源占位示意 -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<!-- 网页主体 -->
+<body>
+    <!-- HTML 注释语法 -->
+    <!-- ==============================================
+         1. 基础文本标签 & 排版标签
+    ============================================== -->
+    <h1>一级标题 h1</h1>
+    <h2>二级标题 h2</h2>
+    <h3>三级标题 h3</h3>
+    <h4>四级标题 h4</h4>
+    <h5>五级标题 h5</h5>
+    <h6>六级标题 h6</h6>
+
+    <p>这是段落标签 p，普通正文段落。</p>
+    <br> <!-- 换行 -->
+    <hr> <!-- 水平分割线 -->
+
+    <!-- 文本格式化 -->
+    <b>加粗文本 b</b>
+    <strong>强调加粗 strong</strong>
+    <i>斜体 i</i>
+    <em>斜体强调 em</em>
+    <u>下划线 u</u>
+    <s>删除线 s</s>
+    <del>删除文本 del</del>
+    <ins>插入文本 ins</ins>
+    <mark>高亮标记 mark</mark>
+    <small>小号字体 small</small>
+    <sub>下标</sub>
+    <sup>上标</sup>
+    <code>代码文本 code</code>
+    <pre>
+预格式化文本
+保留换行
+和空格
+    </pre>
+    <blockquote>引用文本 blockquote</blockquote>
+
+    <!-- 实体字符 -->
+    <p>空格:&nbsp; 小于:&lt; 大于:&gt; 和:&amp; 引号:&quot;</p>
+
+    <!-- ==============================================
+         2. 超链接 & 图片
+    ============================================== -->
+    <a href="https://www.baidu.com">普通超链接</a>
+    <a href="https://www.baidu.com" target="_blank">新窗口打开</a>
+    <a href="#anchor">页内锚点跳转</a>
+    <a href="mailto:test@qq.com">邮件链接</a>
+
+    <br>
+    <img src="https://picsum.photos/100/100" alt="测试图片" title="图片提示文字">
+
+    <!-- ==============================================
+         3. 列表：无序列表、有序列表、定义列表
+    ============================================== -->
+    <h4>无序列表 ul</h4>
+    <ul>
+        <li>列表项 1</li>
+        <li>列表项 2</li>
+        <li>列表项 3</li>
+    </ul>
+
+    <h4>有序列表 ol</h4>
+    <ol type="A">
+        <li>有序项 A</li>
+        <li>有序项 B</li>
+    </ol>
+
+    <h4>定义列表 dl</h4>
+    <dl>
+        <dt>名词</dt>
+        <dd>名词解释内容</dd>
+    </dl>
+
+    <!-- ==============================================
+         4. 表格 table
+    ============================================== -->
+    <h4>表格示例</h4>
+    <table>
+        <caption>表格标题</caption>
+        <thead>
+            <tr>
+                <th>姓名</th>
+                <th>年龄</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>张三</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td colspan="2">合并列</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2">表格底部</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- ==============================================
+         5. 表单 & 所有表单控件
+    ============================================== -->
+    <h4>表单 form</h4>
+    <form action="" method="get">
+        <!-- 单行输入框 -->
+        用户名：<input type="text" name="username" placeholder="请输入用户名"><br>
+        密码：<input type="password" name="pwd"><br>
+
+        <!-- 单选框 -->
+        性别：
+        <input type="radio" name="sex" value="man" checked>男
+        <input type="radio" name="sex" value="woman">女<br>
+
+        <!-- 复选框 -->
+        爱好：
+        <input type="checkbox" name="hobby">看书
+        <input type="checkbox" name="hobby">游戏<br>
+
+        <!-- 下拉选择 -->
+        城市：
+        <select name="city">
+            <option value="bj">北京</option>
+            <option value="sh" selected>上海</option>
+            <optgroup label="其他城市">
+                <option value="gz">广州</option>
+            </optgroup>
+        </select><br>
+
+        <!-- 文本域 -->
+        简介：<textarea name="intro" rows="3" cols="30"></textarea><br>
+
+        <!-- 按钮 -->
+        <input type="submit" value="提交">
+        <input type="reset" value="重置">
+        <button type="button">普通按钮</button>
+
+        <!-- HTML5 新表单控件 -->
+        <br>日期：<input type="date">
+        邮箱：<input type="email">
+        数字：<input type="number">
+        范围：<input type="range">
+        颜色：<input type="color">
+        文件：<input type="file">
+    </form>
+
+    <!-- ==============================================
+         6. HTML5 语义化标签
+    ============================================== -->
+    <header>header 网页头部</header>
+    <nav>nav 导航栏</nav>
+    <main>main 主体内容</main>
+    <section>section 区块</section>
+    <article>article 独立文章</article>
+    <aside>aside 侧边栏</aside>
+    <footer>footer 网页底部</footer>
+
+    <!-- ==============================================
+         7. 媒体标签 音视频
+    ============================================== -->
+    <h4>音频视频</h4>
+    <audio controls>
+        <source src="test.mp3" type="audio/mpeg">
+        浏览器不支持音频
+    
+
+    <video controls width="300">
+        <source src="test.mp4" type="video/mp4">
+        浏览器不支持视频
+    </video>
+
+    <!-- ==============================================
+         8. 内嵌框架 & 布局标签
+    ============================================== -->
+    <iframe src="https://www.baidu.com" width="400" height="200"></iframe>
+
+    <div>div 块级容器</div>
+    <span>span 行内容器</span>
+
+    <!-- ==============================================
+         9. 锚点位置
+    ============================================== -->
+    <a id="anchor">锚点位置，回到顶部可加 href="#"</a>
+
+    <!-- ==============================================
+         10. 内嵌 JavaScript
+    ============================================== -->
+    <script>
+        // HTML 内嵌 JS 语法
+        console.log("HTML 内嵌 JavaScript 执行成功");
+        alert("HTML 全语法示例加载完成");
+    </script>
+</body>
+</html>

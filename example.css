@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS 全语法完整示例</title>
+<style>
+/* ===================== 1. CSS 注释语法 ===================== */
+
+/* ===================== 2. 基础选择器 ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "微软雅黑", sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+#box-id {
+    width: 300px;
+    margin: 20px auto;
+}
+.box-class {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* ===================== 3. 复合选择器 ===================== */
+/* 后代选择器 */
+.wrap p {
+    color: #666;
+}
+/* 子代选择器 */
+.list > li {
+    list-style: none;
+}
+/* 并集选择器 */
+h1, h2, h3 {
+    font-weight: normal;
+}
+/* 交集选择器 */
+div.content {
+    border: 1px solid #ccc;
+}
+/* 相邻兄弟 */
+.item + .item {
+    margin-top: 10px;
+}
+/* 通用兄弟 */
+.title ~ .desc {
+    color: #999;
+}
+
+/* ===================== 4. 属性选择器 ===================== */
+input[type="text"] {
+    border: 1px solid #999;
+}
+a[href^="https"] {
+    color: green;
+}
+a[href$=".com"] {
+    color: blue;
+}
+
+/* ===================== 5. 伪类选择器 ===================== */
+a:link { color: #333; }
+a:visited { color: #666; }
+a:hover { color: red; }
+a:active { color: orange; }
+
+input:focus {
+    outline: 2px solid #409eff;
+}
+li:first-child {
+    color: #f00;
+}
+li:last-child {
+    color: #00f;
+}
+li:nth-child(2) {
+    background: #eee;
+}
+
+/* ===================== 6. 伪元素选择器 ===================== */
+.demo::before {
+    content: "前缀：";
+    color: red;
+}
+.demo::after {
+    content: " 后缀";
+    color: blue;
+}
+p::first-letter {
+    font-size: 2em;
+}
+p::first-line {
+    color: #666;
+}
+::selection {
+    background: #409eff;
+    color: #fff;
+}
+
+/* ===================== 7. CSS 变量语法 ===================== */
+:root {
+    --main-color: #409eff;
+    --font-size-base: 14px;
+}
+.var-demo {
+    color: var(--main-color);
+    font-size: var(--font-size-base);
+}
+
+/* ===================== 8. 颜色表示全部写法 ===================== */
+.color-demo {
+    color: red;                /* 颜色名 */
+    color: #ff0000;            /* 十六进制 */
+    color: #f00;               /* 简写十六进制 */
+    color: rgb(255, 0, 0);     /* rgb */
+    color: rgba(255, 0, 0, 0.5); /* rgba 透明 */
+    color: hsl(0, 100%, 50%);  /* hsl */
+    color: hsla(0, 100%, 50%, 0.4);
+}
+
+/* ===================== 9. 单位 全部常用单位 ===================== */
+.unit-demo {
+    width: 300px;     /* 像素 */
+    height: 5em;      /* 相对字体 */
+    font-size: 1.2rem;  /* 根字体 */
+    line-height: 150%;/* 百分比 */
+    margin: 2vw;      /* 视口宽 */
+    padding: 1vh;      /* 视口高 */
+}
+
+/* ===================== 10. 文本与字体样式 ===================== */
+.text-demo {
+    font-size: 16px;
+    font-weight: bold;
+    font-style: italic;
+    font-family: serif;
+    text-align: center;
+    text-indent: 2em;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    word-spacing: 5px;
+    white-space: nowrap;
+}
+
+/* ===================== 11. 背景全套语法 ===================== */
+.bg-demo {
+    width: 300px;
+    height: 200px;
+    background-color: #eef;
+    background-image: url("");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background: #eef url("") no-repeat center / cover; /* 简写 */
+}
+
+/* ===================== 12. 边框、圆角、轮廓 ===================== */
+.border-demo {
+    border-width: 2px;
+    border-style: solid;
+    border-color: #666;
+    border: 1px solid #999;
+    border-radius: 10px;         /* 圆角 */
+    border-radius: 5px 15px;     /* 对角圆角 */
+    outline: 2px solid #409eff;
+    outline-offset: 4px;
+}
+
+/* ===================== 13. 盒模型、内外边距 ===================== */
+.box-model {
+    width: 200px;
+    height: 100px;
+    padding: 10px 20px;
+    margin: 30px auto;
+}
+
+/* ===================== 14. 阴影：文字阴影、盒子阴影 ===================== */
+.shadow-demo {
+    text-shadow: 2px 2px 4px #999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===================== 15. 透明度、可见性 ===================== */
+.opacity-demo {
+    opacity: 0.5;
+    visibility: visible;
+    /* display: none; 完全隐藏 */
+}
+
+/* ===================== 16. 浮动与清除浮动 ===================== */
+.float-left {
+    float: left;
+}
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ===================== 17. 定位布局 ===================== */
+.pos-demo {
+    position: static;   /* 默认 */
+    position: relative;
+    position: absolute;
+    position: fixed;
+    position: sticky;
+    top: 10px;
+    left: 20px;
+    z-index: 99;
+}
+
+/* ===================== 18. Flex 弹性布局 ===================== */
+.flex-wrap {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.flex-item {
+    flex: 1;
+    align-self: flex-start;
+}
+
+/* ===================== 19. Grid 网格布局 ===================== */
+.grid-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 80px 80px;
+    grid-gap: 10px;
+}
+
+/* ===================== 20. 过渡 transition ===================== */
+.trans-demo {
+    width: 100px;
+    height: 100px;
+    background: #409eff;
+    transition: all 0.3s ease;
+}
+.trans-demo:hover {
+    width: 150px;
+    border-radius: 50%;
+}
+
+/* ===================== 21. 2D/3D 变换 transform ===================== */
+.transform-demo {
+    transform: translate(10px,10px);
+    transform: rotate(15deg);
+    transform: scale(1.2);
+    transform: skew(10deg);
+    transform: translateX(20px) rotate(5deg) scale(1.1);
+    transform-style: preserve-3d;
+    perspective: 500px;
+}
+
+/* ===================== 22. 动画 @keyframes ===================== */
+@keyframes move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100px); }
+}
+.ani-demo {
+    width: 50px;
+    height: 50px;
+    background: red;
+    animation: move 2s linear infinite alternate;
+}
+
+/* ===================== 23. 滤镜 filter ===================== */
+.filter-demo {
+    filter: blur(2px);
+    filter: grayscale(50%);
+    filter: brightness(1.2);
+    filter: contrast(1.5);
+}
+
+/* ===================== 24. 媒体查询 响应式 ===================== */
+@media screen and (max-width: 768px) {
+    body {
+        background: #eee;
+    }
+    .grid-wrap {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ===================== 25. 继承、层级、溢出 ===================== */
+.overflow-demo {
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    overflow: scroll;
+    overflow-x: auto;
+}
+.inherit-demo {
+    color: inherit;
+}
+</style>
+</head>
+<body>
+    <div class="box-class">CSS 全语法示例 可直接运行查看所有样式规则</div>
+    <div class="ani-demo"></div>
+</body>
+</html>
